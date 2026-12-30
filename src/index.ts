@@ -232,6 +232,31 @@ const TOOL_DEFINITIONS = [
           description: "Maximum number of rows to retrieve",
           default: 100,
         },
+        fields: {
+          type: "array",
+          description:
+            "Columns to return (default: all). Use it to keep wide tables from being truncated.",
+          items: { type: "string" },
+        },
+        filters: {
+          type: "array",
+          description:
+            "Conditions combined with AND. Values use the internal SAP format (leading zeros, dates as YYYYMMDD).",
+          items: {
+            type: "object",
+            properties: {
+              field: { type: "string", description: "Column name" },
+              operator: {
+                type: "string",
+                enum: ["=", "<>", "<", "<=", ">", ">=", "LIKE"],
+                default: "=",
+              },
+              value: { type: "string", description: "Value to compare" },
+            },
+            required: ["field", "value"],
+            additionalProperties: false,
+          },
+        },
       },
       required: ["table_name"],
     },
